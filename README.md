@@ -16,22 +16,29 @@ The files in this folder contains the basic building blocks for setting up a Doc
 
 ### Step 2: Create custom user names and passwords
 
-> [!Note]
-> To avoid your browser shouting at you, it is really important to change these generic usernames and passwords!
+> [!Note] To avoid your browser shouting at you, it is really important to change these generic usernames and passwords!
 
 -   Copy all the files in this folder to where you would like to set up the project
 
--   In **.env** set custom values for `DB_PASSWORD`, `DB_NAME`, `CLOUDBEAVER_ADMIN` and `CLOUDBEAVER_PASSWORD` - DO NOT CHANGE `DB_USER=postgres`
+-   In **.env** set custom values for `DB_PASSWORD`, `DB_NAME`, `CLOUDBEAVER_ADMIN` and `CLOUDBEAVER_PASSWORD` - DO NOT CHANGE `DB_USER=postgres` (this is the default superuser with no role restrictions)
 
 -   If you are creating a git repository, add .env to the .gitignore
 
 -   In **00-init.sql** give the database a name (replace `myprojectdb`) and create a named schema (replace `myschema`). You can also delete this line if you just want to use the public schema (created by default).
 
-### Step 3: Run docker compose
+### Step 3: Customize docker compose
+
+The `docker-compose.yaml` file needs a few edits to avoid conflicts with existing containers and services you may already have set up.
+
+-   Give the container a unique name (add to `name:`) - if you do this, you can simply run `docker compose up -d` to build the container (no need to specify a container name).
+
+-   Give each service (postgis and cloudbeaver) a unique `container_name:` - do not repeat names of containers that exist already. Container name + - + service name works well.
+
+### Step 4: Run docker compose
 
 -   In the same folder where the `docker-compose.yaml` file is located, open a terminal
 
--   In the terminal type `docker compose -p test up` - replace `test` with the name you'd like to use for the container
+-   In the terminal type `docker compose up -d`
 
 -   When the process is finished, the container will be visible in docker with the two services (postgis and CloudBeaver) turned on
 
@@ -43,9 +50,15 @@ The files in this folder contains the basic building blocks for setting up a Doc
 
 -   Create a new PostgreSQL database connection:
 
-    -   At top right of screen, click Administration, and then +ADD
+    -   Connection settings are accessed from the Connections panel on the left
 
-    -   Set up the database connection using the following settings
+    -   Find the PostgreSQL connection at the top of the connection tree
+
+    -   Hover over it a click the three-dot context button, or right-click the connection name
+
+    -   Select Manage -\> Edit connection.
+
+    -   On the Main tab, set up the database connection using the following settings:
 
 | Field | Value | Source |
 |------------------------|------------------------|------------------------|
@@ -54,6 +67,10 @@ The files in this folder contains the basic building blocks for setting up a Doc
 | Database | myprojectdb | Name of database defined in `init.sql` |
 | User | postgres | `DB_USER` in `.env` |
 | Password | postgres | `DB_PASSWORD` in `.env` |
+
+-   Click test to see if the connection is working
+
+-   If test succeeds, click Save.
 
 ## Additional functions
 
@@ -166,5 +183,4 @@ Once you are done building the database, you can make your Docker container syst
 
 3.  Run `docker-compose up`
 
-> [!Warning]
-> Because the pg_dump was created with a `--clean` statement, this process can potentially overwrite an existing database if you create a new container with the same name as an existing container. Implement with care!
+> [!Warning] Because the pg_dump was created with a `--clean` statement, this process can potentially overwrite an existing database if you create a new container with the same name as an existing container. Implement with care!

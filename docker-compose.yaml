@@ -1,7 +1,8 @@
+name: postgresql-container                        # Give a custom name
 services:
   postgis:
-    image: postgis/postgis:15-3.5
-    container_name: postgis
+    image: postgis/postgis:18-3.6
+    container_name: postgis                       # Give a custom name
     environment:
       POSTGRES_USER: ${DB_USER:-postgres}         # Use .env file or default to 'postgres'
       POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
@@ -9,18 +10,23 @@ services:
     ports:
       - "6005:5432"
     volumes:
-      - postgis_data:/var/lib/postgresql/data     # Persistent DB data
-      - ./init:/docker-entrypoint-initdb.d        # Custom init scripts (executed at container startup)
+      - postgis_data:/var/lib/postgresql          # Persistent DB data
+      - ./init:/docker-entrypoint-initdb.d:ro        # Custom init scripts (executed at container startup)
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+        test:
+            [
+              "CMD-SHELL",
+              "pg_isready -h 127.0.0.1 -p 5432 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"
+            ]
+        interval: 10s
+        timeout: 5s
+        retries: 12
+        start_period: 120s
   
   cloudbeaver:
     image: dbeaver/cloudbeaver:latest
-    container_name: cloudbeaver
+    container_name: cloudbeaver                  # Give a custom name
     ports:
       - "8978:8978"
     depends_on:
