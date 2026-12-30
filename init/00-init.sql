@@ -1,6 +1,6 @@
 CREATE DATABASE myprojectdb;
 
-\connect myprojectdb;
+\connect myprojectdb
 
 CREATE SCHEMA IF NOT EXISTS myschema;
 

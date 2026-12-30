@@ -24,7 +24,7 @@ The files in this folder contains the basic building blocks for setting up a Doc
 
 -   If you are creating a git repository, add .env to the .gitignore
 
--   In **00-init.sql** give the database a name (replace `myprojectdb`) and create a named schema (replace `myschema`). You can also delete this line if you just want to use the public schema (created by default).
+-   In **00-init.sql** give the database a name (replace `myprojectdb` - use the same name as in .env) and create a named schema (replace `myschema`). You can also delete this line if you just want to use the public schema (created by default).
 
 ### Step 3: Customize docker compose
 
@@ -50,7 +50,7 @@ The `docker-compose.yaml` file needs a few edits to avoid conflicts with existin
 
 -   Create a new PostgreSQL database connection:
 
-    -   Connection settings are accessed from the Connections panel on the left
+    -   Connection settings are accessed from the Connections panel on the left (box with a + sign and drop down arrow) - choose manual
 
     -   Find the PostgreSQL connection at the top of the connection tree
 
